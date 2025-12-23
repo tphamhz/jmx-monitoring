@@ -3,7 +3,7 @@ global:
   slack_api_url: 'https://slack.com/api/chat.postMessage'
   http_config:
     authorization: 
-      type: 'Bearer xoxb-4194395540785-4175159946582-MByC3PsIgvuMqkVPzqyyGW7z' #change your slack token here.
+      type: 'Bearer token' #change your slack token here.
 route:
   group_by: ['Hazelcast', 'cluster', 'service']
   group_wait: 10s
