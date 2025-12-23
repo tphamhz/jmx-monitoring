@@ -1,0 +1,45 @@
+global:
+  resolve_timeout: 1m
+  slack_api_url: 'https://slack.com/api/chat.postMessage'
+  http_config:
+    authorization: 
+      type: 'Bearer xoxb-4194395540785-4175159946582-MByC3PsIgvuMqkVPzqyyGW7z' #change your slack token here.
+route:
+  group_by: ['Hazelcast', 'cluster', 'service']
+  group_wait: 10s
+  group_interval: 2m
+  repeat_interval: 5m
+  receiver: 'default'
+  routes:
+    - matchers:
+        - alertname = "Maps that has not been accessed for a long time"
+      receiver: 'default'
+      repeat_interval: 15m
+  #   - match:
+  #       group: 'test_group2'
+  #     receiver: 'group2-owner'
+
+receivers:
+- name: 'default'
+  slack_configs:
+  - channel: '#monitoring-alert-test'
+    send_resolved: false
+    title: '{{ .CommonAnnotations.summary }}'
+    text: '{{ .CommonAnnotations.description }}'
+# - name: 'group1-owner'
+#   slack_configs:
+#   - channel: '#cg_group1'
+#     send_resolved: false
+#     title: '{{ .CommonAnnotations.summary }}'
+#     text: '{{ .CommonAnnotations.description }}'
+# - name: 'group2-owner'
+#   slack_configs:
+#   - channel: '#cg_group2'
+#     send_resolved: false
+#     title: '{{ .CommonAnnotations.summary }}'
+#     text: '{{ .CommonAnnotations.description }}'
+  email_configs:
+  - to: 'default@company.com'
+    from: 'alertmanager@company.com'
+    smarthost: 'fakesmtp:25'
+    require_tls: false

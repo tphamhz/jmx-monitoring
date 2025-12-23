@@ -1,0 +1,120 @@
+services:
+  hazelcast-1a:
+    image: hazelcast/hazelcast-enterprise:5.5.0
+    ports:
+    - "5701:5701"
+    environment:
+      - HZ_CLUSTERNAME=dev1
+      - HZ_NETWORK_JOIN_TCPIP_MEMBERS=hazelcast-1a,hazelcast-2a,hazelcast-3a 
+      - HZ_LICENSEKEY=${HZ_LICENSE}
+      - JAVA_OPTS=-Dhazelcast.config=/opt/hazelcast/hazelcast.yaml
+    volumes:
+      - ./hz-configs/hazelcast-dev1.yaml:/opt/hazelcast/hazelcast.yaml
+  hazelcast-2a:
+    image: hazelcast/hazelcast-enterprise:5.5.0
+    ports:
+    - "5702:5701"
+    environment:
+      - HZ_CLUSTERNAME=dev1
+      - HZ_NETWORK_JOIN_TCPIP_MEMBERS=hazelcast-1a,hazelcast-2a,hazelcast-3a
+      - HZ_LICENSEKEY=${HZ_LICENSE}
+      - JAVA_OPTS=-Dhazelcast.config=/opt/hazelcast/hazelcast.yaml
+    volumes:
+      - ./hz-configs/hazelcast-dev1.yaml:/opt/hazelcast/hazelcast.yaml
+  hazelcast-3a:
+    image: hazelcast/hazelcast-enterprise:5.5.0
+    ports:
+    - "5703:5701"  
+    environment:
+      - HZ_CLUSTERNAME=dev1
+      - HZ_NETWORK_JOIN_TCPIP_MEMBERS=hazelcast-1a,hazelcast-2a,hazelcast-3a
+      - HZ_LICENSEKEY=${HZ_LICENSE}
+      - JAVA_OPTS=-Dhazelcast.config=/opt/hazelcast/hazelcast.yaml
+    volumes:
+      - ./hz-configs/hazelcast-dev1.yaml:/opt/hazelcast/hazelcast.yaml
+  hazelcast-1b:
+    image: hazelcast/hazelcast-enterprise:5.5.0
+    ports:
+    - "5704:5701"
+    environment:
+      - HZ_CLUSTERNAME=dev2
+      - HZ_NETWORK_JOIN_TCPIP_MEMBERS=hazelcast-1b,hazelcast-2b,hazelcast-3b
+      - HZ_LICENSEKEY=${HZ_LICENSE}
+      - JAVA_OPTS=-Dhazelcast.config=/opt/hazelcast/hazelcast.yaml
+    volumes:
+      - ./hz-configs/hazelcast-dev2.yaml:/opt/hazelcast/hazelcast.yaml
+  hazelcast-2b:
+    image: hazelcast/hazelcast-enterprise:5.5.0
+    ports:
+    - "5705:5701"
+    environment:
+      - HZ_CLUSTERNAME=dev2
+      - HZ_NETWORK_JOIN_TCPIP_MEMBERS=hazelcast-1b,hazelcast-2b,hazelcast-3b
+      - HZ_LICENSEKEY=${HZ_LICENSE}
+      - JAVA_OPTS=-Dhazelcast.config=/opt/hazelcast/hazelcast.yaml
+    volumes:
+      - ./hz-configs/hazelcast-dev2.yaml:/opt/hazelcast/hazelcast.yaml
+  hazelcast-3b:
+    image: hazelcast/hazelcast-enterprise:5.5.0
+    ports:
+    - "5706:5701"  
+    environment:
+      - HZ_CLUSTERNAME=dev2
+      - HZ_NETWORK_JOIN_TCPIP_MEMBERS=hazelcast-1b,hazelcast-2b,hazelcast-3b
+      - HZ_LICENSEKEY=${HZ_LICENSE}
+      - JAVA_OPTS=-Dhazelcast.config=/opt/hazelcast/hazelcast.yaml
+    volumes:
+      - ./hz-configs/hazelcast-dev2.yaml:/opt/hazelcast/hazelcast.yaml
+  management-center:
+    image: hazelcast/management-center:5.6.0
+    ports:
+    - "8081:8080"
+    environment:
+    - MC_DEFAULT_CLUSTER=dev1
+    - MC_DEFAULT_CLUSTER_MEMBERS=hazelcast-1a,hazelcast-2a,hazelcast-3a
+    #- MC_JMX_ENABLED=true
+    - MC_PROMETHEUS_EXPORTER_ENABLED=true
+    - MC_LICENSE=${HZ_LICENSE}
+    volumes:
+      - ./hz-configs/dev2-client.yaml:/opt/mc/clients/dev2-client.yaml
+    # command: 
+    #   - "/bin/bash"
+    #   - "-c"
+    #   - "bin/hz-mc conf cluster add --client-config=/opt/mc/clients/dev2-client.yaml"
+
+  prometheus:
+    image: prom/prometheus:v2.47.2
+    container_name: prometheus
+    ports:
+      - 9090:9090
+    volumes:
+      - ./assets/prometheus/prometheus-config/:/etc/prometheus
+  alertmanager:
+    image: prom/alertmanager
+    container_name: wd-alertmanager
+    hostname: alertmanager
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yml'
+      - '--log.level=debug'
+    ports:
+      - 9993:9093
+    volumes:
+      - ./assets/prometheus/alertmanager-config/:/etc/alertmanager
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: grafana
+    environment:
+      - "GF_SECURITY_ADMIN_USER=admin"
+      - "GF_SECURITY_ADMIN_PASSWORD=password"
+      - "GF_USERS_ALLOW_SIGN_UP=false"
+    ports:
+      - 3000:3000
+    volumes:
+      - ./assets/grafana/provisioning:/etc/grafana/provisioning
+  fakesmtp:
+    image: ghusta/fakesmtp:2.0
+    container_name: m-fakesmtp
+    ports:
+      - 2525:25
+    volumes:
+      - /tmp/fakemail:/var/mail

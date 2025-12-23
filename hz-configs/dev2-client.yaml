@@ -1,0 +1,7 @@
+hazelcast-client:
+  cluster-name: dev2
+  network:
+    cluster-members:
+      - hazelcast-1b
+      - hazelcast-2b
+      - hazelcast-3b

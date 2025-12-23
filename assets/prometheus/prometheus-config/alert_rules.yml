@@ -1,0 +1,88 @@
+groups:
+- name: Hazelcast 
+  rules:
+  # Alert for any instance that is unreachable for >2 minutes.
+  - alert: service_down
+    expr: up == 0
+    for: 1m
+    labels:
+      severity: page
+    annotations:
+      summary: "Instance {{ $labels.instance }} down"
+      description: "{{ $labels.instance }} of job {{ $labels.job }} has been down for more than 1 minutes."
+
+  - alert: Member(s) Down
+    expr: max(hz_cluster_size) < 3
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: "One or more Memeber failed"
+      description: "One or more Member(s) failed"
+
+  - alert: Heap usage > 60%
+    expr: (hz_memory_usedHeap{mc_member=~".+"} / (hz_memory_usedHeap{mc_member=~".+"} + hz_memory_freeHeap{mc_member=~".+"} ))*100 > 60
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Heap usage > 60%"
+      description: "Heap usage at {{ $labels.mc_member}}: {{ printf \"%.0f\" $value }}%"
+
+
+  - alert: Heap usage > 80%
+    expr: (hz_memory_usedHeap{mc_member=~".+"} / (hz_memory_usedHeap{mc_member=~".+"} + hz_memory_freeHeap{mc_member=~".+"} ))*100 > 80
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Heap usage > 80%"
+      description: "Heap usage at {{ $labels.mc_member}}: {{ printf \"%.0f\" $value }}%"
+
+  - alert: Native Memory usage > 60%
+    expr: (hz_memory_usedNative{mc_member=~".+"} / (hz_memory_usedNative{mc_member=~".+"} + hz_memory_freeNative{mc_member=~".+"} ))*100 > 60
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Heap usage > 60%"
+      description: "Heap usage at {{ $labels.mc_member}}: {{ printf \"%.0f\" $value }}%"
+
+  - alert: Native Memory usage > 80%
+    expr: (hz_memory_usedNative{mc_member=~".+"} / (hz_memory_usedNative{mc_member=~".+"} + hz_memory_freeNative{mc_member=~".+"} ))*100 > 80 
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Heap usage > 80%"
+      description: "Heap usage at {{ $labels.mc_member}}: {{ printf \"%.0f\" $value }}%"
+
+  - alert: Map(s) usage is more than expected
+    expr: sum by (name) (avg_over_time(hz_map_ownedEntryMemoryCost{name!~"__.*"}[5m])) / 1000000 > 2
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Map memory usage is more than 2 MB"
+      description: "Map {{ $labels.name }} memory usage is {{ printf \"%.2f\" $value }}  MB"
+
+  - alert: Maps that has not been accessed for a long time
+    expr: (1000*time() - (max(hz_map_lastAccessTime{name!~"__.*"}) by (name))) / (60 * 1000) > 5
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Map has not been accessed for more than 5 mins ago"
+      description: "Map was last accessed at {{ printf \"%.0f\" $value }} mins ago"
+
+  - alert: Map(s) usage spike in high percentage
+    expr: (sum  by (name) (hz_map_ownedEntryMemoryCost{name!~"__.*"}) - sum  by (name) (hz_map_ownedEntryMemoryCost{name!~"__.*"} offset 1h)) / sum  by (name) (hz_map_ownedEntryMemoryCost{name!~"__.*"} offset 1h) * 100 > 20
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Map memory usage increase more than 20% compared to 1h ago"
+      description: "Map memory usage increase at {{ printf \"%.0f\" $value }}%"
+
+
+      

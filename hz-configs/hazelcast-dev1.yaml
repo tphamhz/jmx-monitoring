@@ -1,0 +1,16 @@
+hazelcast:
+  cluster-name: dev1
+  wan-replication:
+    replicate-to-dev2:
+      batch-publisher:
+        myPublisherId:
+          cluster-name: dev2
+          target-endpoints: hazelcast-1b:5701,hazelcast-2b:5701,hazelcast-3b:5701
+          endpoint: endpoint-dev2
+  map:
+    default:
+      wan-replication-ref:
+        replicate-to-dev2:
+          merge-policy-class-name: PassThroughMergePolicy
+  security:
+    enabled: false

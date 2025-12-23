@@ -1,0 +1,798 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 2,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Main",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/a310264b-af07-4113-a2ca-e40d86499d3a/00main?var-Cluster=$Cluster&${__url_time_range}"
+    },
+    {
+      "asDropdown": true,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [
+        "hazelcast"
+      ],
+      "targetBlank": false,
+      "title": "Hazelcast",
+      "tooltip": "",
+      "type": "dashboards",
+      "url": ""
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": true,
+      "title": "Created by PadoGrid",
+      "tooltip": "Go to PadoGrid",
+      "type": "link",
+      "url": "http://github.com/padogrid"
+    }
+  ],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "links": [],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              },
+              {
+                "color": "#EAB839",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "locale"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Queue Fill Percent"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 70
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Total Publish Latency"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ack Delay Last Start"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIsoNoDateIfToday"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ack Delay Last End"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsUSNoDateIfToday"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ack Delay Total Time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ack Delay Total Count"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 207
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Member"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Member Link",
+                    "url": "/d/f1746acb-12a3-41f4-9d8c-6834afcdda98/member?orgId=1&refresh=5s&var-Cluster=${Cluster}&var-Member=${__value.raw}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "10.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_5541_PROMXY}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hz_wan_outboundQueueSize{mc_cluster=~\"${ClusterName}\", replication=~\"${WanReplicationIdentifier}\", publisherId=~\"${BatchPublisher}\"}",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "Outbound Queue"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_5541_PROMXY}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hz_wan_queueFillPercent{mc_cluster=~\"${ClusterName}\", replication=~\"${WanReplicationIdentifier}\", publisherId=~\"${BatchPublisher}\"}",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "Queue Fill Percent"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_5541_PROMXY}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "rate(hz_wan_totalPublishLatency{mc_cluster=~\"${ClusterName}\", replication=~\"${WanReplicationIdentifier}\", publisherId=~\"${BatchPublisher}\"}[2m]) / rate(hz_wan_totalPublishedEventCount{mc_cluster=~\"${ClusterName}\", replication=~\"${WanReplicationIdentifier}\", publisherId=~\"${BatchPublisher}\"}[2m])",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "Total Publish Latency"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_5541_PROMXY}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hz_wan_totalPublishedEventCount{mc_cluster=~\"${ClusterName}\", replication=~\"${WanReplicationIdentifier}\", publisherId=~\"${BatchPublisher}\"}",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "Total Published Events"
+        }
+      ],
+      "title": "WAN Summary",
+      "transformations": [
+        {
+          "filter": {
+            "id": "byRefId",
+            "options": ""
+          },
+          "id": "joinByField",
+          "options": {
+            "byField": "mc_member",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "Value #Outbound Queue",
+                "Value #Queue Fill Percent",
+                "Value #Total Published Events",
+                "mc_member"
+              ],
+              "pattern": "Value.*"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Value #Outbound Queue": false,
+              "mc_member": false,
+              "mc_member 2": true,
+              "mc_member 3": true
+            },
+            "indexByName": {
+              "Value #Outbound Queue": 1,
+              "Value #Queue Fill Percent": 2,
+              "Value #Total Published Events": 3,
+              "mc_member": 0
+            },
+            "renameByName": {
+              "Value #A": "",
+              "Value #Ack Delay Last End": "Ack Delay Last End",
+              "Value #Ack Delay Last Start": "Ack Delay Last Start",
+              "Value #Ack Delay Total Count": "Ack Delay Total Count",
+              "Value #Ack Delay Total Time": "Ack Delay Total Time",
+              "Value #CPU": "CPU",
+              "Value #Committed Native Memory": "Committed Native Memory",
+              "Value #GC Major Count": "GC Major Count",
+              "Value #GC Major Time": "GC Major Time",
+              "Value #GC Minor Count": "GC Minor Count",
+              "Value #GC Minor Time": "GC Minor Time",
+              "Value #Heap Usage": "Heap Usage",
+              "Value #Outbound Queue": "Outbound Queue Size",
+              "Value #Queue Fill": "Queue Fill Percent",
+              "Value #Queue Fill Percent": "Queue Fill Percent",
+              "Value #Remove Count": "Total Publish Latency",
+              "Value #Total Heap": "Total Heap",
+              "Value #Total Publish Latency": "Current Publish Latency (ms)",
+              "Value #Total Published Events": "Total Published Events",
+              "Value #Used Heap": "Used Heap",
+              "Value #Used Native Memory": "Used Native Memory",
+              "instance": "Member",
+              "mc_member": "Member"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "desc": false,
+                "field": "Member"
+              }
+            ]
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 6
+      },
+      "id": 11,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_5541_PROMXY}"
+          },
+          "editorMode": "code",
+          "expr": "hz_wan_outboundQueueSize{mc_cluster=~\"${ClusterName}\", replication=~\"${WanReplicationIdentifier}\", publisherId=~\"${BatchPublisher}\"}",
+          "instant": false,
+          "legendFormat": "{{mc_member}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Outbound Queue Size ($WanReplicationIdentifier, $BatchPublisher)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 6
+      },
+      "id": 12,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_5541_PROMXY}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (mc_member)(rate(hz_wan_totalPublishedEventCount{mc_cluster=~\"${ClusterName}\", replication=~\"${WanReplicationIdentifier}\", publisherId=~\"${BatchPublisher}\"}[2m]))",
+          "instant": false,
+          "legendFormat": "{{mc_member}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Published Event Count per-second over last 2m ($WanReplicationIdentifier, $BatchPublisher)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineStyle": {
+              "fill": "solid"
+            },
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 14
+      },
+      "id": 10,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_5541_PROMXY}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (mc_member)(rate(hz_wan_totalPublishLatency{mc_cluster=~\"${ClusterName}\", replication=~\"${WanReplicationIdentifier}\", publisherId=~\"${BatchPublisher}\"}[2m])) / sum by (mc_member)(rate(hz_wan_totalPublishedEventCount{mc_cluster=~\"${ClusterName}\", replication=~\"${WanReplicationIdentifier}\", publisherId=~\"${BatchPublisher}\"}[2m]))",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "WAN Publish Latency (ms, $WanReplicationIdentifier, $BatchPublisher)",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "tags": [
+    "hazelcast",
+    "wan"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "dev1",
+          "value": "dev1"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "label_values(hz_wan_connectionHealth,mc_cluster)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "ClusterName",
+        "multi": false,
+        "name": "ClusterName",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(hz_wan_connectionHealth,mc_cluster)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "Prometheus",
+          "value": "PBFA97CFB590B2093"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Source",
+        "multi": false,
+        "name": "DS_Prometheus",
+        "options": [],
+        "query": "prometheus",
+        "queryValue": "",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "replicate-to-dev2",
+          "value": "replicate-to-dev2"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "label_values(hz_wan_outboundQueueSize,replication)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "WanReplicationIdentifier",
+        "multi": false,
+        "name": "WanReplicationIdentifier",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(hz_wan_outboundQueueSize,replication)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "myPublisherId",
+          "value": "myPublisherId"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "label_values(hz_wan_outboundQueueSize,publisherId)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "BatchPublisher",
+        "multi": false,
+        "name": "BatchPublisher",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(hz_wan_outboundQueueSize,publisherId)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "WAN",
+  "uid": "b7bc088b-303b-493e-b05e-a3de801c2b00",
+  "version": 24,
+  "weekStart": ""
+}
